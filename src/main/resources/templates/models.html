@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Fotolar və 3D', ~{::main})}">
+<body>
+<main>
+  <div class="head"><h1>Fotolar və 3D</h1><a class="quiet" th:href="@{/cars}">Maşınlar</a></div>
+  <p class="hint">Marka və model yazılanda uyğun foto özü seçilir. Siyahıda olmayan maşına oxşar kuzov göstərilir. Foto nümunədir, müştərinin öz maşını deyil.</p>
+  <h2>Maşınlar</h2>
+  <div class="gallery"><figure class="car3d" data-car data-still th:each="k : ${cars}" th:attr="data-key=${k}"></figure></div>
+  <h2>Hissələr</h2>
+  <div class="gallery parts"><figure th:each="p : ${parts}"><span class="part3d big" th:attr="data-part=${p}"></span><figcaption th:text="${p}"></figcaption></figure></div>
+</main>
+</body>
+</html>

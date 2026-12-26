@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${show.title + ' · 3D zal'}">3D zal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" th:href="@{/css/showroom.css}">
+  <!-- Bu sətir dəyişsə, SecurityConfig.IMPORT_MAP_HASH də dəyişməlidir (test yoxlayır) -->
+  <script type="importmap">{"imports":{"three":"/webjars/three/0.187.0/build/three.module.js","three/addons/":"/webjars/three/0.187.0/examples/jsm/"}}</script>
+  <script th:src="@{/js/3d/showroom.js}" type="module"></script>
+</head>
+<body>
+<header>
+  <button type="button" data-back>Geri</button>
+  <h1 th:text="${show.title}">Toyota Camry XV40</h1>
+  <nav aria-label="Maşınlar"><a th:each="s : ${all}" th:href="@{/showroom/{k}(k=${s.key})}" th:text="${s.title}" th:attr="aria-current=${s == show ? 'page' : null}">BMW</a></nav>
+</header>
+<main th:attr="data-showroom=${show.key}">
+  <canvas tabindex="0" role="img" th:attr="aria-label=${show.title + ', 3D model. Çevirmək üçün çəkin, yaxınlaşdırmaq üçün siçan təkərini fırladın.'}"></canvas>
+  <p data-status role="status">Model yüklənir</p>
+</main>
+<div class="tools" data-controls hidden>
+  <div role="group" aria-label="Baxış">
+    <button type="button" data-view="on">Ön</button><button type="button" data-view="yan">Yan</button><button type="button" data-view="arxa">Arxa</button>
+    <button type="button" data-view="teker">Təkər</button><button type="button" data-view="fara">Fara</button><button type="button" data-view="salon">Salon</button>
+  </div>
+  <div role="group" aria-label="Rejim"><button type="button" data-lights>İşıqlar</button><button type="button" data-spin>Fırlat</button></div>
+  <div role="group" aria-label="Rəng" class="colors">
+    <button type="button" data-paint="#e9ecef" aria-label="Ağ"></button><button type="button" data-paint="#0b2f8f" aria-label="Göy"></button>
+    <button type="button" data-paint="#0c0e11" aria-label="Qara"></button><button type="button" data-paint="#7c0a10" aria-label="Qırmızı"></button><button type="button" data-paint="#6d747c" aria-label="Boz"></button>
+  </div>
+</div>
+<footer>
+  3D model: <a th:href="${show.source}" target="_blank" rel="noopener noreferrer" th:text="${show.work}">model</a>, müəllif <span th:text="${show.author}">müəllif</span>,
+  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Dəyişiklik: <span th:text="${show.changes}">yüngülləşdirilib</span>.
+</footer>
+</body>
+</html>

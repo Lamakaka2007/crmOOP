@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page(${car.plate}, ~{::main})}">
+<body>
+<main>
+  <div class="head"><div class="car-title"><span th:replace="~{fragments/parts :: plate(${car.plate})}"></span><h1 th:text="${car.brand + ' ' + car.model}"></h1></div>
+    <a class="btn" th:href="@{/orders/new(plate=${car.plate})}">Yeni sifariş</a></div>
+  <p class="sub"><span th:text="${car.customer.name}"></span>, <a th:href="${'tel:' + car.customer.phone}" th:text="${car.customer.phone}"></a>, <span th:text="${car.mileage + ' km'}"></span></p>
+  <figure class="car3d wide" data-car th:attr="data-brand=${car.brand},data-model=${car.model}"></figure>
+  <h2>Təmir tarixçəsi</h2>
+  <p class="empty" th:if="${car.history.isEmpty()}">Bu maşına hələ sifariş açılmayıb.</p>
+  <section class="panel" th:each="o : ${car.history}">
+    <div class="head small"><a th:href="@{/orders/{id}(id=${o.id})}" th:text="${@fmt.time(o.createdAt)}"></a><span th:replace="~{fragments/parts :: status(${o.status})}"></span></div>
+    <p th:unless="${#strings.isEmpty(o.complaint)}" th:text="${o.complaint}"></p>
+    <ul class="items"><li th:each="i : ${o.items}" th:if="${i.approved}"><span class="part3d" th:if="${i.fromStock}" th:attr="data-part=${i.name}"></span><div th:text="${i.name}"></div><span class="num" th:text="${@fmt.money(i.price)}"></span></li></ul>
+    <p class="total"><span>Cəmi</span><strong th:text="${@fmt.money(o.total)}"></strong></p>
+  </section>
+</main>
+</body>
+</html>

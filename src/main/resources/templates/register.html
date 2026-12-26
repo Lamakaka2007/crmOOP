@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qeydiyyat · Avtoservis CRM</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}"><link rel="stylesheet" th:href="@{/css/app.css}">
+  <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}" defer></script><script th:src="@{/js/map.js}" defer></script></head>
+<body class="public">
+<main>
+  <h1>Servisin qeydiyyatı</h1>
+  <div th:replace="~{fragments/parts :: messages}"></div>
+  <form class="panel form" th:action="@{/register}" method="post">
+    <h2>Servis</h2>
+    <div class="grid2"><label>Servisin adı<input name="workshopName" required maxlength="100" th:value="${form?.get('workshopName')}"></label>
+      <label>Telefon<input name="phone" type="tel" required placeholder="050-123-45-67" th:value="${form?.get('phone')}"></label></div>
+    <label>Ünvan<input name="address" required maxlength="200" th:value="${form?.get('address')}"></label>
+    <label>Rayon<select data-district></select></label>
+    <div id="pick-map" class="map small"></div>
+    <p class="hint">Xəritədə servisin yerinə toxunun və ya nişanı çəkin. Bu yer sürücülərə görünəcək.</p>
+    <input type="hidden" name="lat" th:value="${form?.get('lat')}"><input type="hidden" name="lon" th:value="${form?.get('lon')}">
+    <fieldset th:with="chosen=${',' + (form?.get('brands') ?: '') + ','}"><legend>Hansı markalara baxırsınız?</legend><div class="checks"><label class="check" th:each="b : ${brands}"><input type="checkbox" name="brands" th:value="${b}" th:checked="${#strings.contains(chosen, ',' + b + ',')}"> <span th:text="${b}"></span></label></div></fieldset>
+    <h2>Sahibkarın hesabı</h2>
+    <div class="grid2"><label>Adınız<input name="ownerName" required maxlength="100" th:value="${form?.get('ownerName')}"></label>
+      <label>İstifadəçi adı<input name="username" required minlength="3" maxlength="30" autocapitalize="none" autocomplete="username" th:value="${form?.get('username')}"></label>
+      <label>Şifrə, ən azı 8 simvol<input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label></div>
+    <button class="btn">Qeydiyyatdan keç</button> <a th:href="@{/login}">Girişə qayıt</a>
+  </form>
+</main>
+</body>
+</html>

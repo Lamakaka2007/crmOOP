@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Maşınlar', ~{::main})}">
+<body>
+<main>
+  <div class="head"><h1>Maşınlar və müştərilər</h1><a class="quiet" th:href="@{/cars/models}">Fotolar və 3D</a></div>
+  <form class="plate-search" method="get" th:action="@{/cars}"><label for="q">Nömrə, ad və ya telefon</label>
+    <div><input id="q" name="q" th:value="${q}" maxlength="50" autocomplete="off"><button class="btn ghost">Axtar</button></div></form>
+  <p class="empty" th:if="${cars.isEmpty()}" th:text="${#strings.isEmpty(q)} ? 'Hələ maşın yoxdur. İlk sifarişi açanda maşın buraya düşəcək.' : 'Uyğun maşın tapılmadı.'"></p>
+  <div class="panel" th:unless="${cars.isEmpty()}"><table class="table">
+    <thead><tr><th>Maşın</th><th>Müştəri</th><th>Telefon</th><th class="num">Yürüş</th></tr></thead>
+    <tbody><tr th:each="c : ${cars}">
+      <td data-label="Maşın"><a class="row-link" th:href="@{/cars/{id}(id=${c.id})}"><span th:replace="~{fragments/parts :: plate(${c.plate})}"></span></a><small th:text="${c.brand + ' ' + c.model}"></small></td>
+      <td data-label="Müştəri" th:text="${c.customer.name}"></td><td data-label="Telefon" th:text="${c.customer.phone}"></td>
+      <td data-label="Yürüş" class="num" th:text="${c.mileage + ' km'}"></td></tr></tbody>
+  </table></div>
+</main>
+</body>
+</html>

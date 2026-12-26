@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Yeni sifariş', ~{::main})}">
+<body>
+<main>
+  <div class="head"><h1>Yeni sifariş</h1></div>
+  <form class="plate-search" th:action="@{/orders/new}" method="get">
+    <label for="plate">Dövlət nömrəsi</label>
+    <div><input id="plate" name="plate" placeholder="10-AA-001" autocomplete="off" required maxlength="12" th:value="${plate}">
+      <button class="btn ghost">Axtar</button></div>
+  </form>
+
+  <form th:if="${plate}" class="panel form" th:action="@{/orders}" method="post">
+    <th:block th:if="${car}">
+      <input type="hidden" name="carId" th:value="${car.id}">
+      <figure class="car3d" data-car th:attr="data-brand=${car.brand},data-model=${car.model}"></figure>
+      <div class="known">
+        <span th:replace="~{fragments/parts :: plate(${car.plate})}"></span>
+        <div><strong th:text="${car.brand + ' ' + car.model}">Toyota Corolla</strong>
+          <span th:text="${car.customer.name + ', ' + car.customer.phone}">Elvin</span></div>
+        <a th:href="@{/cars/{id}(id=${car.id})}" th:text="${'Tarixçə: ' + car.history.size() + ' sifariş'}">Tarixçə</a>
+      </div>
+      <p class="hint" th:if="${!car.history.isEmpty()}"
+         th:text="${'Son gəliş: ' + @fmt.time(car.history[0].createdAt) + (#strings.isEmpty(car.history[0].complaint) ? '' : ', ' + car.history[0].complaint)}">Son gəliş</p>
+    </th:block>
+    <th:block th:unless="${car}">
+      <h2>Bu maşın ilk dəfə gəlir</h2>
+      <input type="hidden" name="plate" th:value="${plate}">
+      <div class="grid2">
+        <label>Müştərinin adı<input name="customerName" required maxlength="100" th:value="${form?.get('customerName')}"></label>
+        <label>Telefon<input name="phone" type="tel" required placeholder="050-123-45-67" th:value="${form?.get('phone')}"></label>
+        <label>Marka<input name="brand" list="brands" required maxlength="40" th:value="${form?.get('brand')}"></label>
+        <label>Model<input name="model" required maxlength="40" th:value="${form?.get('model')}"></label>
+      </div>
+      <figure class="car3d" data-car data-form hidden></figure>
+      <datalist id="brands"><option th:each="b : ${brands}" th:value="${b}"></option></datalist>
+    </th:block>
+    <div class="grid2">
+      <label>Yürüş, km<input name="mileage" type="number" min="0" max="3000000" required
+             th:value="${form?.get('mileage') ?: car?.mileage}"></label>
+      <label>Usta<select name="mechanicId"><option value="">Sonra seçiləcək</option>
+        <option th:each="m : ${mechanics}" th:value="${m.id}" th:text="${m.name + (#strings.isEmpty(m.specialty) ? '' : ', ' + m.specialty)}"></option></select></label>
+    </div>
+    <label>Müştəri nədən şikayət edir?<textarea name="complaint" rows="2" maxlength="200" th:text="${form?.get('complaint')}"></textarea></label>
+    <button class="btn">Sifarişi aç</button>
+  </form>
+</main>
+</body>
+</html>

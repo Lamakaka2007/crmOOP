@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Giriş · Avtoservis CRM</title><link rel="icon" href="data:,"><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="login">
+<section class="pitch">
+  <p class="logo">Avtoservis<span>CRM</span></p>
+  <h1>Müştəri təmiri öz telefonunda görür</h1>
+  <p>Statusu izləyir, ustanın şəkillərinə baxır və hər əlavə işə özü razılıq verir. Servis isə sifarişi, anbarı və borcları bir yerdə saxlayır.</p>
+  <a class="btn ghost light" th:href="@{/map}">Sürücüsünüz? Yaxın servisi tapın</a>
+</section>
+<main>
+  <form class="form" th:action="@{/login}" method="post">
+    <h2>Servisə giriş</h2>
+    <div th:replace="~{fragments/parts :: messages}"></div>
+    <p class="msg bad" role="alert" th:if="${param.error}">İstifadəçi adı və ya şifrə yanlışdır</p>
+    <p class="msg good" th:if="${param.logout}">Hesabdan çıxdınız</p>
+    <label>İstifadəçi adı<input name="username" required autocomplete="username" autocapitalize="none" autofocus></label>
+    <label>Şifrə<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn">Daxil ol</button>
+    <p class="hint">Servisiniz hələ yoxdur? <a th:href="@{/register}">Qeydiyyatdan keçin</a></p>
+    <p class="hint" th:if="${demo}">Demo hesablar: <b>sahib</b>, <b>admin</b>, <b>usta</b>. Şifrə: <b>demo1234</b></p>
+  </form>
+</main>
+</body>
+</html>

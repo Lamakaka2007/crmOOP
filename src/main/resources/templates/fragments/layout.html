@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, main)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' · Avtoservis CRM'">Avtoservis CRM</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+  <script th:src="@{/js/garage.js}" type="module"></script>
+</head>
+<body>
+<header class="side">
+  <a class="logo" th:href="@{/}">Avtoservis<span>CRM</span></a>
+  <nav>
+    <a th:href="@{/}" th:classappend="${path == '/' or #strings.startsWith(path, '/orders')} ? 'on'">Sifarişlər</a>
+    <th:block th:unless="${user.mechanic}">
+      <a th:href="@{/cars}" th:classappend="${#strings.startsWith(path, '/cars')} ? 'on'">Maşınlar</a>
+      <a th:href="@{/stock}" th:classappend="${path == '/stock'} ? 'on'">Anbar</a>
+      <a th:href="@{/debts}" th:classappend="${path == '/debts'} ? 'on'">Borclar</a>
+    </th:block>
+    <th:block th:if="${user.authority() == 'ROLE_OWNER'}">
+      <a th:href="@{/report}" th:classappend="${path == '/report'} ? 'on'">Hesabat</a>
+      <a th:href="@{/team}" th:classappend="${path == '/team'} ? 'on'">Komanda</a>
+    </th:block>
+  </nav>
+  <div class="who">
+    <div><strong th:text="${user.name()}">Ad</strong><small th:text="${user.role() + ', ' + user.workshopName()}">rol</small></div>
+    <form th:action="@{/logout}" method="post"><button class="link">Çıxış</button></form>
+  </div>
+</header>
+<div class="content">
+  <p class="demo" th:if="${demo}">Demo rejimi: bütün adlar, nömrələr və məbləğlər uydurmadır.</p>
+  <div th:replace="~{fragments/parts :: messages}"></div>
+  <main th:replace="${main}"></main>
+</div>
+</body>
+</html>

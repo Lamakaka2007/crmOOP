@@ -1,0 +1,12 @@
+# Yalnız bu kompüter üçün: port 127.0.0.1-ə bağlıdır, şifrə lokaldır
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: avtoservis
+      POSTGRES_USER: avtoservis
+      POSTGRES_PASSWORD: avtoservis-local
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+volumes:
+  db:

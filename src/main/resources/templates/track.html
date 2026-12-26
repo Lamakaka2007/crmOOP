@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title th:text="${order.car.info}">Təmir</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+  <script th:src="@{/js/garage.js}" type="module"></script>
+</head>
+<body class="public" th:with="token=${order.trackingToken},s=${order.status.ordinal()}">
+<header class="track-head">
+  <small th:text="${order.workshop.name}">Servis</small>
+  <span th:replace="~{fragments/parts :: plate(${order.car.plate})}"></span>
+  <h1 th:text="${order.car.brand + ' ' + order.car.model}">Toyota Corolla</h1>
+</header>
+<figure class="car3d" data-car th:attr="data-brand=${order.car.brand},data-model=${order.car.model}"></figure>
+<main th:attr="data-live=@{/t/{t}/version(t=${token})},data-version=${order.versionTag}">
+  <p class="demo" th:if="${demo}">Demo: məlumatlar uydurmadır.</p>
+  <div th:replace="~{fragments/parts :: messages}"></div>
+
+  <p class="msg bad" th:if="${order.status.name() == 'CANCELLED'}">Sifariş ləğv edilib.</p>
+  <ol class="steps" th:unless="${order.status.name() == 'CANCELLED'}">
+    <li th:classappend="${s >= 0} ? 'done'">Qəbul edildi</li>
+    <li th:classappend="${s >= 2} ? 'done'">Təmirdə</li>
+    <li th:classappend="${s >= 3} ? 'done'">Hazırdır</li>
+    <li th:classappend="${s >= 4} ? 'done'">Təhvil verildi</li>
+  </ol>
+
+  <section class="ask" th:each="i : ${order.items}" th:if="${i.pending and !order.status.closed}">
+    <span class="part3d" th:if="${i.fromStock}" th:attr="data-part=${i.name}"></span>
+    <small>Sizin qərarınız lazımdır</small>
+    <h2 th:text="${i.name}">Əyləc bəndi</h2>
+    <p class="price" th:text="${@fmt.money(i.price)}">60 AZN</p>
+    <p>Razılıq verməsəniz, bu iş görülmür və hesaba yazılmır.</p>
+    <div class="answer">
+      <form th:action="@{/t/{t}/items/{i}(t=${token},i=${i.id})}" method="post"><input type="hidden" name="approved" value="true"><button class="btn ok">Təsdiq edirəm</button></form>
+      <form th:action="@{/t/{t}/items/{i}(t=${token},i=${i.id})}" method="post"><input type="hidden" name="approved" value="false"><button class="btn ghost">İmtina</button></form>
+    </div>
+  </section>
+
+  <section class="panel" th:unless="${order.photos.isEmpty()}">
+    <h2>Ustanın şəkilləri</h2>
+    <div class="photos"><figure th:each="p : ${order.photos}"><a th:href="@{/t/{t}/photos/{p}(t=${token},p=${p.id})}"><img th:src="@{/t/{t}/photos/{p}(t=${token},p=${p.id})}" th:alt="${#strings.isEmpty(p.caption)} ? 'Təmir şəkli' : ${p.caption}"></a><figcaption th:text="${p.caption}"></figcaption></figure></div>
+  </section>
+
+  <section class="panel">
+    <h2>Hesab</h2>
+    <p class="empty" th:if="${order.items.isEmpty()}">Usta hələ iş əlavə etməyib.</p>
+    <ul class="items"><li th:each="i : ${order.items}" th:unless="${i.pending}" th:classappend="${'ap-' + i.approval.name()}">
+      <span class="part3d" th:if="${i.fromStock}" th:attr="data-part=${i.name}"></span>
+      <div><strong th:text="${i.name}">Yağ</strong><small th:unless="${i.approved}">İmtina etdiniz</small></div>
+      <span class="num" th:text="${@fmt.money(i.price)}">30</span></li></ul>
+    <dl class="money"><dt>Cəmi</dt><dd th:text="${@fmt.money(order.total)}">42</dd>
+      <dt>Ödənilib</dt><dd th:text="${@fmt.money(order.paid)}">20</dd>
+      <dt>Qalıq</dt><dd class="big" th:text="${@fmt.money(order.debt)}">22</dd></dl>
+  </section>
+
+  <section class="panel">
+    <h2>Nə baş verib</h2>
+    <ol class="log"><li th:each="e : ${order.events}" th:if="${e.customerVisible}"><span th:text="${e.text}">Açıldı</span><small th:text="${e.actor + ', ' + @fmt.time(e.createdAt)}"></small></li></ol>
+  </section>
+  <p class="contact"><a class="btn ghost" th:href="${'tel:' + order.workshop.phone}">Servisə zəng et</a></p>
+</main>
+</body>
+</html>

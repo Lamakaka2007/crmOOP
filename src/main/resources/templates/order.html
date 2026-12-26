@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Sifariş ' + ${order.id}, ~{::main})}">
+<body>
+<main th:with="open=${order.status.name() == 'NEW' or order.status.name() == 'ASSIGNED' or order.status.name() == 'IN_PROGRESS'}"
+      th:attr="data-live=@{/orders/{id}/version(id=${order.id})},data-version=${order.versionTag}">
+  <div class="head">
+    <div class="car-title">
+      <span th:replace="~{fragments/parts :: plate(${order.car.plate})}"></span>
+      <h1 th:text="${order.car.brand + ' ' + order.car.model}">Toyota Corolla</h1>
+      <span th:replace="~{fragments/parts :: status(${order.status})}"></span>
+    </div>
+  </div>
+  <p class="sub"><span th:text="${'Sifariş №' + order.id + ', ' + @fmt.time(order.createdAt)}"></span><th:block th:unless="${user.mechanic}">, <a th:href="@{/cars/{id}(id=${order.car.id})}" th:text="${order.car.customer.name}">Elvin</a>, <a th:href="${'tel:' + order.car.customer.phone}" th:text="${order.car.customer.phone}">050</a></th:block>, <span th:text="${order.car.mileage + ' km'}"></span></p>
+  <p class="complaint" th:unless="${#strings.isEmpty(order.complaint)}" th:text="${order.complaint}">Şikayət</p>
+
+  <div class="cols">
+    <div>
+      <!-- Növbəti addım -->
+      <section class="panel next">
+        <th:block th:switch="${order.status.name()}">
+          <th:block th:case="'NEW'">
+            <form th:unless="${user.mechanic}" class="inline" th:action="@{/orders/{id}/assign(id=${order.id})}" method="post">
+              <label>Usta seçin<select name="mechanicId" required><option value="">–</option>
+                <option th:each="m : ${mechanics}" th:value="${m.id}" th:text="${m.name}"></option></select></label>
+              <button class="btn">Təyin et</button>
+            </form>
+            <p class="hint" th:if="${mechanics.isEmpty()}">Komandada usta yoxdur. Sahibkar onu “Komanda” səhifəsində əlavə edir.</p>
+          </th:block>
+          <form th:case="'ASSIGNED'" th:action="@{/orders/{id}/start(id=${order.id})}" method="post">
+            <p th:text="${'Usta: ' + order.mechanic.name}">Usta</p><button class="btn">Təmirə başla</button></form>
+          <th:block th:case="'IN_PROGRESS'">
+            <p th:text="${'Usta: ' + order.mechanic.name}">Usta</p>
+            <p class="wait" th:if="${order.hasPendingItems()}">Müştərinin cavabı gözlənilir</p>
+            <form th:unless="${order.hasPendingItems()}" th:action="@{/orders/{id}/ready(id=${order.id})}" method="post"><button class="btn">Maşın hazırdır</button></form>
+          </th:block>
+          <th:block th:case="'READY'">
+            <p>Maşın hazırdır, təhvil verilməyi gözləyir.</p>
+            <form th:unless="${user.mechanic}" th:action="@{/orders/{id}/complete(id=${order.id})}" method="post"
+                  th:attr="data-confirm=${debtQuestion}"><button class="btn">Təhvil ver</button></form>
+          </th:block>
+          <p th:case="'COMPLETED'" th:text="${'Təhvil verildi: ' + @fmt.time(order.completedAt)}"></p>
+          <p th:case="'CANCELLED'">Sifariş ləğv edilib.</p>
+        </th:block>
+      </section>
+
+      <!-- İşlər -->
+      <section class="panel">
+        <h2>İşlər və hissələr</h2>
+        <p class="empty" th:if="${order.items.isEmpty()}">Hələ iş əlavə edilməyib.</p>
+        <ul class="items">
+          <li th:each="i : ${order.items}" th:classappend="${'ap-' + i.approval.name()}">
+            <span class="part3d" th:if="${i.fromStock}" th:attr="data-part=${i.name}"></span>
+            <div><strong th:text="${i.name}">Yağ</strong>
+              <small th:if="${i.approval.name() != 'APPROVED'}" th:text="${i.approval.label}">Gözlənilir</small></div>
+            <span class="num" th:text="${@fmt.money(i.price)}">30</span>
+            <form th:if="${open and !user.mechanic}" th:action="@{/orders/{id}/items/{item}/remove(id=${order.id},item=${i.id})}" method="post"
+                  th:attr="data-confirm=${'Hesabdan silinsin: ' + i.name + '?'}"><button class="link" th:attr="aria-label=${'Sil: ' + i.name}">Sil</button></form>
+          </li>
+        </ul>
+        <p class="total" th:unless="${order.items.isEmpty()}"><span>Təsdiqlənmiş cəm</span><strong th:text="${@fmt.money(order.total)}">42</strong></p>
+
+        <div class="adders" th:if="${open}">
+          <details th:open="${order.items.isEmpty()}">
+            <summary>Xidmət əlavə et</summary>
+            <form class="form" th:action="@{/orders/{id}/services(id=${order.id})}" method="post">
+              <div class="grid2"><label>İşin adı<input name="name" required maxlength="100" placeholder="Yağın dəyişdirilməsi"></label>
+                <label>Qiymət, AZN<input name="fee" type="number" min="0.01" step="0.01" max="1000000" required></label></div>
+              <label class="check" th:unless="${user.mechanic}"><input type="checkbox" name="agreed" value="true"> Müştəri yerində razılaşıb</label>
+              <button class="btn ghost" th:text="${user.mechanic} ? 'Müştəriyə göndər' : 'Əlavə et'">Əlavə et</button>
+            </form>
+          </details>
+          <details>
+            <summary>Anbardan hissə əlavə et</summary>
+            <p class="hint" th:if="${parts.isEmpty()}">Anbar boşdur. Əvvəlcə “Anbar” səhifəsində hissə əlavə edin.</p>
+            <form class="form" th:unless="${parts.isEmpty()}" th:action="@{/orders/{id}/parts(id=${order.id})}" method="post">
+              <div class="grid2"><label>Hissə<select name="partId" required>
+                <option th:each="p : ${parts}" th:value="${p.id}" th:disabled="${p.stock == 0}" th:text="${p.name + ', ' + @fmt.money(p.salePrice) + ', qalıq ' + p.stock}"></option></select></label>
+                <label>Say<input name="quantity" type="number" min="1" max="1000" value="1" required></label></div>
+              <label class="check" th:unless="${user.mechanic}"><input type="checkbox" name="agreed" value="true"> Müştəri yerində razılaşıb</label>
+              <button class="btn ghost" th:text="${user.mechanic} ? 'Müştəriyə göndər' : 'Əlavə et'">Əlavə et</button>
+            </form>
+          </details>
+          <p class="hint">Razılaşdırılmamış iş müştərinin səhifəsinə gedir. O təsdiqləməyincə hesaba yazılmır, hissə anbardan çıxmır.</p>
+        </div>
+      </section>
+
+      <!-- Şəkillər -->
+      <section class="panel" th:if="${!order.photos.isEmpty() or order.status.name() == 'ASSIGNED' or order.status.name() == 'IN_PROGRESS' or order.status.name() == 'READY'}">
+        <h2>Şəkillər</h2>
+        <div class="photos" th:unless="${order.photos.isEmpty()}">
+          <figure th:each="p : ${order.photos}"><a th:href="@{/orders/{id}/photos/{p}(id=${order.id},p=${p.id})}"><img loading="lazy" th:src="@{/orders/{id}/photos/{p}(id=${order.id},p=${p.id})}" th:alt="${#strings.isEmpty(p.caption)} ? 'Təmir şəkli' : ${p.caption}"></a><figcaption th:text="${p.caption}"></figcaption></figure>
+        </div>
+        <form class="form" data-photo th:unless="${order.status.closed}" th:action="@{/orders/{id}/photos(id=${order.id})}" method="post" enctype="multipart/form-data">
+          <div class="grid2"><label>Şəkil<input type="file" name="photo" accept="image/jpeg,image/png" required></label>
+            <label>İzah<input name="caption" maxlength="100" placeholder="Köhnə əyləc bəndi"></label></div>
+          <button class="btn ghost">Şəkli yüklə</button>
+        </form>
+      </section>
+    </div>
+
+    <aside>
+      <figure class="car3d" data-car th:attr="data-brand=${order.car.brand},data-model=${order.car.model}"></figure>
+      <!-- Pul: usta görmür -->
+      <section class="panel" th:unless="${user.mechanic}">
+        <h2>Ödəniş</h2>
+        <dl class="money"><dt>Cəmi</dt><dd th:text="${@fmt.money(order.total)}">42</dd>
+          <dt>Ödənilib</dt><dd th:text="${@fmt.money(order.paid)}">20</dd>
+          <dt>Qalıq borc</dt><dd class="big" th:classappend="${order.debt.signum() > 0} ? 'due'" th:text="${@fmt.money(order.debt)}">22</dd></dl>
+        <form class="inline" th:if="${order.debt.signum() > 0}" th:action="@{/orders/{id}/payments(id=${order.id})}" method="post">
+          <label>Alınan məbləğ, AZN<input name="amount" type="number" min="0.01" step="0.01" th:max="${order.debt}" th:placeholder="${order.debt}" required></label>
+          <button class="btn">Qeyd et</button>
+        </form>
+        <ul class="plain" th:unless="${order.payments.isEmpty()}"><li th:each="p : ${order.payments}"><span th:text="${@fmt.time(p.paidAt)}"></span><span class="num" th:text="${@fmt.money(p.amount)}"></span></li></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Müştərinin səhifəsi</h2>
+        <div class="qr" th:utext="${qr}" role="img" aria-label="Müştəri səhifəsinin QR kodu"></div>
+        <p class="hint">Müştəri QR-i oxudur: statusu, şəkilləri görür və əlavə işə özü razılıq verir.</p>
+        <div class="buttons">
+          <form th:action="@{/orders/{id}/notify(id=${order.id})}" method="post" target="_blank"><button class="btn ghost">Müştəriyə yaz</button></form>
+          <a class="btn ghost" target="_blank" rel="noopener" th:href="${trackingUrl}">Səhifəni aç</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Tarixçə</h2>
+        <p class="hint" th:if="${order.events.isEmpty()}">Qeyd yoxdur.</p>
+        <ol class="log"><li th:each="e : ${order.events}" th:if="${e.customerVisible or !user.mechanic}"><span th:text="${e.text}">Açıldı</span><small th:text="${e.actor + ', ' + @fmt.time(e.createdAt)}"></small></li></ol>
+      </section>
+
+      <form th:if="${!user.mechanic and !order.status.closed and order.paid.signum() == 0}" th:action="@{/orders/{id}/cancel(id=${order.id})}" method="post" data-confirm="Sifariş ləğv edilsin? Bu addım geri qaytarılmır."><button class="link danger">Sifarişi ləğv et</button></form>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

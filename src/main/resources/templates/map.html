@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Yaxın avtoservislər</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}"><link rel="stylesheet" th:href="@{/css/app.css}">
+  <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}" defer></script><script th:src="@{/js/map.js}" defer></script></head>
+<body class="finder">
+<section class="find">
+  <h1>Yaxın avtoservislər</h1>
+  <p class="demo" th:if="${demo}">Demo: adında «Demo» olan servislər uydurmadır. Neftçaladakı yerlər realdır, OpenStreetMap-dan götürülüb.</p>
+  <div class="grid2"><label>Maşının markası<select id="brand"><option value="">Hamısı</option><option th:each="b : ${brands}" th:text="${b}"></option></select></label>
+    <label>Haradasınız?<select data-district></select></label></div>
+  <button id="locate" class="btn ghost" type="button" hidden>Yerimi təyin et</button>
+  <p class="hint">Dəqiq yerinizi seçmək üçün xəritəyə toxunun. Məsafə düz xətt üzrədir.</p>
+  <ul id="results" class="results" aria-live="polite"></ul>
+  <p class="hint"><a th:href="@{/login}">Servis sahibisiniz? Daxil olun</a></p>
+</section>
+<div id="map" class="map"></div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="messages">
+  <p class="msg bad" role="alert" th:if="${error}" th:text="${error}">Xəta</p>
+  <p class="msg good" role="status" th:if="${info}" th:text="${info}">Məlumat</p>
+</div>
+
+<span th:fragment="plate(value)" class="plate"><i>AZ</i><b th:text="${value}">10-AA-001</b></span>
+
+<span th:fragment="status(s)" class="badge" th:classappend="${'st-' + s.name()}" th:text="${s.label}">Yeni</span>
+
+<table th:fragment="orderTable(orders)" class="table">
+  <thead><tr><th>Maşın</th><th>İş</th><th>Tarix</th><th>Status</th><th class="num" th:unless="${user.mechanic}">Cəmi</th></tr></thead>
+  <tbody>
+  <tr th:each="o : ${orders}">
+    <td data-label="Maşın"><a class="row-link" th:href="@{/orders/{id}(id=${o.id})}"><span th:replace="~{fragments/parts :: plate(${o.car.plate})}"></span></a>
+      <small th:text="${o.car.brand + ' ' + o.car.model}">Toyota</small></td>
+    <td data-label="İş" th:text="${#strings.isEmpty(o.complaint)} ? '–' : ${o.complaint}">Yağ</td>
+    <td data-label="Tarix" th:text="${@fmt.time(o.createdAt)}">24.12</td>
+    <td data-label="Status"><span th:replace="~{fragments/parts :: status(${o.status})}"></span></td>
+    <td data-label="Cəmi" class="num" th:unless="${user.mechanic}" th:text="${@fmt.money(o.total)}">42</td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

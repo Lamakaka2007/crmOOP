@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Anbar', ~{::main})}">
+<body>
+<main>
+  <div class="head"><h1>Anbar</h1></div>
+  <p class="empty" th:if="${parts.isEmpty()}">Anbar boşdur. Aşağıda ilk hissəni əlavə edin.</p>
+  <div class="panel" th:unless="${parts.isEmpty()}"><table class="table">
+    <thead><tr><th>Hissə</th><th class="num">Alış</th><th class="num">Satış</th><th class="num">Qalıq</th><th>Mal gəldi</th></tr></thead>
+    <tbody><tr th:each="p : ${parts}">
+      <td data-label="Hissə"><div class="with-pic"><span class="part3d" th:attr="data-part=${p.name}"></span><div><strong th:text="${p.name}"></strong><small class="low" th:if="${p.low}" th:text="${'Az qalıb, minimum ' + p.minStock}"></small></div></div></td>
+      <td data-label="Alış" class="num" th:text="${@fmt.money(p.purchasePrice)}"></td><td data-label="Satış" class="num" th:text="${@fmt.money(p.salePrice)}"></td>
+      <td data-label="Qalıq" class="num"><strong th:text="${p.stock}"></strong></td>
+      <td data-label="Mal gəldi"><form class="mini" th:action="@{/stock/{id}/receive(id=${p.id})}" method="post"><input name="count" type="number" min="1" max="100000" required th:attr="aria-label=${'Gələn say: ' + p.name}"><button class="btn ghost">Əlavə et</button></form></td>
+    </tr></tbody></table></div>
+  <form class="panel form" th:action="@{/stock}" method="post"><h2>Yeni hissə</h2>
+    <label>Ad<input name="name" required maxlength="100" th:value="${form?.get('name')}"></label>
+    <div class="grid2"><label>Alış qiyməti, AZN<input name="purchasePrice" type="number" min="0" step="0.01" required th:value="${form?.get('purchasePrice')}"></label>
+      <label>Satış qiyməti, AZN<input name="salePrice" type="number" min="0.01" step="0.01" required th:value="${form?.get('salePrice')}"></label>
+      <label>Say<input name="count" type="number" min="0" max="100000" required th:value="${form?.get('minStock') != null ? form.get('count') : null}"></label>
+      <label>Neçə qalanda xəbərdarlıq edilsin?<input name="minStock" type="number" min="0" max="100000" required th:value="${form?.get('minStock') ?: 2}"></label></div>
+    <button class="btn">Anbara əlavə et</button></form>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Komanda', ~{::main})}">
+<body>
+<main>
+  <div class="head"><h1>Komanda</h1></div>
+  <div class="panel"><table class="table"><thead><tr><th>Ad</th><th>Vəzifə</th><th>Telefon</th><th>İstifadəçi adı</th></tr></thead>
+    <tbody><tr th:each="e : ${team}"><td data-label="Ad" th:text="${e.name}"></td><td data-label="Vəzifə" th:text="${e.role}"></td><td data-label="Telefon" th:text="${e.phone}"></td><td data-label="İstifadəçi adı" th:text="${e.username}"></td></tr></tbody></table></div>
+  <form class="panel form" th:action="@{/team}" method="post" autocomplete="off"><h2>Yeni işçi</h2>
+    <div class="grid2"><label>Vəzifə<select name="position"><option value="MECHANIC">Usta</option><option value="ADMIN" th:selected="${form?.get('position') == 'ADMIN'}">Administrator</option></select></label>
+      <label>Ad<input name="name" required maxlength="100" th:value="${form?.get('name')}"></label>
+      <label>Telefon<input name="phone" type="tel" required placeholder="050-123-45-67" th:value="${form?.get('phone')}"></label>
+      <label>İxtisas (usta üçün)<input name="specialty" maxlength="100" th:value="${form?.get('specialty')}"></label>
+      <label>İstifadəçi adı<input name="username" required minlength="3" maxlength="30" autocomplete="off" th:value="${form?.get('username')}"></label>
+      <label>Şifrə, ən azı 8 simvol<input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label></div>
+    <button class="btn">İşçini əlavə et</button></form>
+</main>
+</body>
+</html>

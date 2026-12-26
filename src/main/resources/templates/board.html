@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Sifarişlər', ~{::main})}">
+<body>
+<main>
+  <div class="head">
+    <h1>Sifarişlər</h1>
+    <a class="quiet" th:href="@{/orders/archive}">Bağlanmış sifarişlər</a>
+  </div>
+  <form class="plate-search" th:unless="${user.mechanic}" th:action="@{/orders/new}" method="get">
+    <label for="plate">Maşın gəldi? Nömrəsini yazın</label>
+    <div><input id="plate" name="plate" placeholder="10-AA-001" autocomplete="off" required maxlength="12">
+      <button class="btn">Davam et</button></div>
+  </form>
+  <p class="empty" th:if="${orders.isEmpty()}"
+     th:text="${user.mechanic} ? 'Sizə verilmiş açıq sifariş yoxdur.' : 'Açıq sifariş yoxdur. Yuxarıda maşının nömrəsini yazıb birincisini açın.'"></p>
+  <div class="board" th:unless="${orders.isEmpty()}">
+    <section th:each="s : ${columns}">
+      <h2><span th:text="${s.label}">Yeni</span> <em th:text="${@orderColumns.count(orders, s)}">0</em></h2>
+      <a class="card" th:each="o : ${@orderColumns.in(orders, s)}" th:href="@{/orders/{id}(id=${o.id})}">
+        <span th:replace="~{fragments/parts :: plate(${o.car.plate})}"></span>
+        <strong th:text="${o.car.brand + ' ' + o.car.model}">Toyota</strong>
+        <span class="muted" th:text="${o.complaint}">Yağ</span>
+        <span class="wait" th:if="${o.hasPendingItems()}">Müştərinin cavabı gözlənilir</span>
+        <small th:text="${o.mechanic != null ? 'Usta: ' + o.mechanic.name : 'Usta seçilməyib'}">Usta</small>
+      </a>
+    </section>
+  </div>
+</main>
+</body>
+</html>

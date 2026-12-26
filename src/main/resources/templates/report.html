@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Hesabat', ~{::main})}">
+<body>
+<main>
+  <div class="head"><h1>Hesabat</h1>
+    <nav class="seg" aria-label="Dövr"><a th:each="d : ${ {7, 14, 30} }" th:href="@{/report(days=${d})}" th:classappend="${d == days} ? 'on'" th:text="${d + ' gün'}"></a></nav></div>
+  <dl class="tiles">
+    <div><dt>Müştərilərdən daxil olan</dt><dd th:text="${@fmt.money(report.income())}"></dd></div>
+    <div><dt>Hissələrdən qazanc</dt><dd th:text="${@fmt.money(report.partsMargin())}"></dd></div>
+    <div><dt>Təhvil verilən maşın</dt><dd th:text="${report.completed()}"></dd></div>
+    <div><dt>Bütün qalıq borclar</dt><dd><a th:href="@{/debts}" th:text="${@fmt.money(report.totalDebt())}"></a></dd></div>
+  </dl>
+  <section class="panel">
+    <h2>Günlük daxilolma</h2>
+    <p class="empty" th:if="${report.income().signum() == 0}">Bu dövrdə ödəniş qeyd edilməyib.</p>
+    <th:block th:unless="${report.income().signum() == 0}">
+      <div class="chart" aria-hidden="true">
+        <span class="max" th:text="${@fmt.money(report.maxDay())}"></span>
+        <div class="bars"><div class="bar" tabindex="-1" th:each="d,st : ${report.days()}"><span class="tip" th:text="${@fmt.day(d.date()) + ': ' + @fmt.money(d.amount())}"></span>
+          <i th:style="${'height:' + @fmt.percent(d.amount(), report.maxDay()) + '%'}"></i>
+          <small th:text="${st.index % (days == 30 ? 5 : (days == 14 ? 2 : 1)) == 0 ? @fmt.day(d.date()) : ''}"></small></div></div>
+      </div>
+      <details><summary>Cədvəl kimi göstər</summary><table class="table"><thead><tr><th>Gün</th><th class="num">Məbləğ</th></tr></thead>
+        <tbody><tr th:each="d : ${report.days()}"><td data-label="Gün" th:text="${@fmt.day(d.date())}"></td><td data-label="Məbləğ" class="num" th:text="${@fmt.money(d.amount())}"></td></tr></tbody></table></details>
+    </th:block>
+    <p class="hint">İcarə, maaş və vergi çıxılmayıb: bu, xalis mənfəət deyil.</p>
+  </section>
+  <section class="panel"><h2>Anbarda azalan hissələr</h2>
+    <p class="empty" th:if="${report.lowParts().isEmpty()}">Hamısı kifayət qədərdir.</p>
+    <ul class="plain"><li th:each="p : ${report.lowParts()}"><span th:text="${p.name}"></span><strong th:text="${'qalıq ' + p.stock}"></strong></li></ul>
+    <a th:unless="${report.lowParts().isEmpty()}" th:href="@{/stock}">Anbarı aç</a></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Bağlanmış sifarişlər', ~{::main})}">
+<body>
+<main>
+  <div class="head"><h1>Bağlanmış sifarişlər</h1><a class="quiet" th:href="@{/}">Açıq sifarişlər</a></div>
+  <p class="empty" th:if="${orders.isEmpty()}">Hələ bağlanmış sifariş yoxdur.</p>
+  <div class="panel" th:unless="${orders.isEmpty()}"><table th:replace="~{fragments/parts :: orderTable(${orders})}"></table></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avtoservis CRM: kim nəyi izah edir</title>
+<style>
+body{margin:0;background:#F2F2F2;color:#14213D;font:17px/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:auto;padding:2rem 1.2rem 4rem}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}h2{font-size:1.45rem;margin:0 0 .3rem}h3{font-size:1.05rem;margin:1.4rem 0 .3rem}
+section{background:#fff;border:1px solid #d9dce3;border-radius:10px;padding:1.5rem;margin-top:1.5rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid #d9dce3;vertical-align:top}
+pre{background:#14213D;color:#fff;padding:1rem;border-radius:8px;overflow-x:auto;font:14px/1.5 Consolas,monospace}
+code{font-family:Consolas,monospace;font-size:.95em}
+.say{border-left:4px solid #FCA311;padding:.2rem 0 .2rem 1rem;margin:.5rem 0}
+.name{color:#5b6475;margin:0}.scroll{overflow-x:auto}img{width:100%;min-width:760px}a{color:#1f4b99}
+dt{font-weight:700;margin-top:.7rem}dd{margin:0}
+@media print{body{background:#fff;font-size:12pt}section{border:0;padding:0;break-before:page}pre{white-space:pre-wrap;background:#fff;color:#000;border:1px solid #999}.scroll{overflow:visible}img{min-width:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Kim nəyi izah edir</h1>
+<p>Kod 5 nəfərə bölünüb. Ən böyük hissə komanda liderindədir, qalanların hər birində 3-6 kiçik fayl var. Hər kəs öz bölməsini oxuyur, faylı açır və "Belə deyin" mətnini öz sözləri ilə danışır.</p>
+<p>Fayllar <code>src/main/java/az/avtoservis/</code> qovluğundadır. JavaScript, HTML və CSS-i izah etmək lazım deyil. Soruşsalar: "Bunlar yalnız səhifənin görünüşüdür, qaydalar Java-dadır".</p>
+
+<section>
+<h2>Bölgü</h2>
+<div class="scroll"><table>
+<tr><th>Kim</th><th>Mövzu</th><th>Fayllar</th><th>OOP</th></tr>
+<tr><td><a href="#p1">1. Hüseyin, lider</a></td><td>Sifariş və ümumi quruluş</td><td>RepairOrder, OrderStatus, Payment, OrderService, TrackingService</td><td>Encapsulation, overloading</td></tr>
+<tr><td><a href="#p2">2. ____________</a></td><td>Müştəri və maşın</td><td>Person, Customer, Car</td><td>Abstract class, encapsulation</td></tr>
+<tr><td><a href="#p3">3. ____________</a></td><td>İşçilər və rollar</td><td>Employee, Owner, Admin, Mechanic</td><td>Inheritance, overriding</td></tr>
+<tr><td><a href="#p4">4. ____________</a></td><td>İşlər və anbar</td><td>OrderItem, ServiceItem, PartItem, Part</td><td>Polymorphism</td></tr>
+<tr><td><a href="#p5">5. ____________</a></td><td>Xəritə və mesaj</td><td>MapPlace, Workshop, PublicPlace, WorkshopFinder, NotificationSender, WhatsAppLinkSender</td><td>Interface</td></tr>
+</table></div>
+<h3>Bütün class-lar bir şəkildə</h3>
+<div class="scroll"><a href="uml.svg"><img src="uml.svg" alt="UML class diaqramı"></a></div>
+</section>
+
+<section id="p1">
+<h2>1. Komanda lideri: sifariş</h2>
+<p class="name">Hüseyin. 3-4 dəqiqə</p>
+<h3>Fayllar</h3>
+<ul>
+<li><code>model/RepairOrder.java</code>: əsas class. Status, işlər, ödəniş və borc buradadır.</li>
+<li><code>model/OrderStatus.java</code>: statusların siyahısı (enum).</li>
+<li><code>model/Payment.java</code>: bir ödəniş.</li>
+<li><code>service/OrderService.java</code>: işçinin əməliyyatları. Bazadan sifarişi tapır və onun metodunu çağırır.</li>
+<li><code>service/TrackingService.java</code>: müştərinin link ilə verdiyi cavab.</li>
+</ul>
+<h3>Göstərəcəyiniz kod</h3>
+<pre><code>public void start() {
+    require(OrderStatus.ASSIGNED); // usta olmadan təmir başlamır
+    status = OrderStatus.IN_PROGRESS;
+}</code></pre>
+<pre><code>public BigDecimal getTotal() {
+    BigDecimal total = BigDecimal.ZERO;
+    for (OrderItem item : items) {
+        if (item.isApproved()) {
+            total = total.add(item.getPrice()); // polymorphism burada işləyir
+        }
+    }
+    return total;
+}</code></pre>
+<h3>Belə deyin</h3>
+<p class="say">"Proqramın mərkəzi RepairOrder-dir. Status private-dır, onu kənardan dəyişmək olmur. Usta təyin edilməyibsə, start() xəta verir. Bu, encapsulation-dır. Cəmi hesablayanda yalnız müştərinin təsdiqlədiyi işləri toplayırıq: ideyamızın özü bu if sətrindədir."</p>
+<h3>Suallar</h3>
+<dl>
+<dt>Overloading haradadır?</dt><dd><code>pay(amount)</code> və <code>pay(amount, when)</code>: ad eynidir, parametrlər fərqlidir. <code>complete()</code> də belədir.</dd>
+<dt>Bir servis başqasının sifarişini görə bilərmi?</dt><dd>Xeyr. Hər sorğuda servisin nömrəsi var və o, formadan yox, giriş etmiş istifadəçidən götürülür. Bunun üçün test yazılıb.</dd>
+<dt>Müştəri linki təhlükəsizdirmi?</dt><dd>Linkdə 24 təsadüfi bayt var, onu təxmin etmək real deyil. Amma linki alan hər kəs səhifəni aça bilər, ona görə yalnız müştəriyə göndərilir.</dd>
+<dt>Məlumat harada saxlanır?</dt><dd>Kompüterdəki H2 bazasında. PostgreSQL üçün ayrıca ayar hazırdır.</dd>
+</dl>
+</section>
+
+<section id="p2">
+<h2>2. Müştəri və maşın</h2>
+<p class="name">Ad: ____________. 1 dəqiqə</p>
+<h3>Fayllar</h3>
+<ul>
+<li><code>model/Person.java</code>: bütün insanların ortaq hissəsi, ad və telefon.</li>
+<li><code>model/Customer.java</code>: müştəri və onun maşınları.</li>
+<li><code>model/Car.java</code>: nömrə, marka, yürüş, təmir tarixçəsi.</li>
+</ul>
+<h3>Göstərəcəyiniz kod</h3>
+<pre><code>public void updateMileage(int value) {
+    if (value &lt; mileage) {
+        throw new RuleException("Yürüş azala bilməz. Son qeyd: " + mileage + " km");
+    }</code></pre>
+<h3>Belə deyin</h3>
+<p class="say">"Person abstract class-dır: sadəcə 'insan' yaratmırıq, ya müştəri, ya da işçi olur. Ad və telefonu bir dəfə yazmışıq, Customer onları miras alır. Car-da mileage private-dır və yalnız updateMileage() ilə dəyişir. Ona görə 85 000 km olan maşına səhvən 8 500 yazmaq olmur."</p>
+<h3>Suallar</h3>
+<dl>
+<dt>Niyə Person abstract-dır?</dt><dd>Çünki <code>new Person()</code> mənasızdır. Hər varis öz rolunu <code>getRole()</code> ilə özü yazmalıdır.</dd>
+<dt>"10aa001" və "10-AA-001" eyni maşındırmı?</dt><dd>Bəli. <code>normalizePlate()</code> nömrəni həmişə eyni formaya salır.</dd>
+</dl>
+<p><b>Ekranda:</b> Maşınlar səhifəsi, 10-AA-001 və onun tarixçəsi.</p>
+</section>
+
+<section id="p3">
+<h2>3. İşçilər və rollar</h2>
+<p class="name">Ad: ____________. 1 dəqiqə</p>
+<h3>Fayllar</h3>
+<ul>
+<li><code>model/Employee.java</code>: sistemə girişi olan işçi. Person-dan miras alır.</li>
+<li><code>model/Owner.java</code>, <code>model/Admin.java</code>, <code>model/Mechanic.java</code>: üç vəzifə. Demək olar ki, eynidirlər, birini başa düşsəniz, hamısını bilirsiniz.</li>
+</ul>
+<h3>Göstərəcəyiniz kod</h3>
+<pre><code>public class Mechanic extends Employee {
+    private String specialty; // yalnız ustaya aid: ixtisas</code></pre>
+<pre><code>@Override
+public String getRole() { return "Usta"; }
+
+@Override
+public String getAuthority() { return "ROLE_MECHANIC"; }</code></pre>
+<h3>Belə deyin</h3>
+<p class="say">"Burada miras üç pillədir: Person, Employee, Mechanic. Mechanic addan şifrəyə qədər hər şeyi hazır alır və yalnız ixtisası əlavə edir. getRole() hər class-da fərqli cavab verir, bu, overriding-dir. Rol icazəni də müəyyən edir: usta gəlir hesabatını aça bilmir."</p>
+<h3>Suallar</h3>
+<dl>
+<dt>Overriding ilə overloading-in fərqi nədir?</dt><dd>Overriding: varis eyni metodu yenidən yazır. Overloading: eyni class-da eyni adlı, amma fərqli parametrli metodlar.</dd>
+<dt>Şifrələr necə saxlanır?</dt><dd>Şifrənin özü yox, BCrypt ilə alınmış hash-i saxlanır.</dd>
+</dl>
+<p><b>Ekranda:</b> Komanda səhifəsi, sonra "usta" kimi giriş: Hesabat menyuda yoxdur.</p>
+</section>
+
+<section id="p4">
+<h2>4. İşlər və anbar</h2>
+<p class="name">Ad: ____________. 1-2 dəqiqə</p>
+<h3>Fayllar</h3>
+<ul>
+<li><code>model/OrderItem.java</code>: hesabdakı bir sətir (abstract).</li>
+<li><code>model/ServiceItem.java</code>: iş haqqı, sabit qiymət.</li>
+<li><code>model/PartItem.java</code>: ehtiyat hissəsi, qiymət vur say.</li>
+<li><code>model/Part.java</code>: anbardakı hissə və qalığı.</li>
+</ul>
+<h3>Göstərəcəyiniz kod</h3>
+<pre><code>// ServiceItem
+public BigDecimal getPrice() { return fee; }
+
+// PartItem
+public BigDecimal getPrice() { return unitPrice.multiply(BigDecimal.valueOf(quantity)); }
+protected void onApproved() { part.reduceStock(quantity); }</code></pre>
+<h3>Belə deyin</h3>
+<p class="say">"Sifarişdə iki növ sətir var: xidmət və hissə. Sifariş onların növünü soruşmur, sadəcə getPrice() çağırır və hər biri özü hesablayır. Bu, polymorphism-dir. Müştəri hissəni təsdiqləyəndə onApproved() işləyir və anbar azalır. İmtina etsə, anbar dəyişmir."</p>
+<h3>Suallar</h3>
+<dl>
+<dt>Anbar mənfi ola bilərmi?</dt><dd>Xeyr. <code>reduceStock()</code> qalıqdan çox istənsə, xəta verir.</dd>
+<dt>Son hissəni iki nəfər eyni anda götürsə?</dt><dd>Biri alır, digəri xəta görür. Bunu Part-dakı <code>@Version</code> qoruyur və test var.</dd>
+<dt>Yeni növ sətir əlavə etmək çətindir?</dt><dd>Xeyr, OrderItem-dən yeni varis yazırıq. RepairOrder dəyişmir.</dd>
+</dl>
+<p><b>Ekranda:</b> hissə əlavə edilir, telefonda "Təsdiq edirəm" basılır, Anbar səhifəsində qalıq azalır.</p>
+</section>
+
+<section id="p5">
+<h2>5. Xəritə və mesaj</h2>
+<p class="name">Ad: ____________. 1-2 dəqiqə</p>
+<h3>Fayllar</h3>
+<ul>
+<li><code>model/MapPlace.java</code>: interface, xəritədə görünə bilən yer.</li>
+<li><code>model/Workshop.java</code>: CRM-də qeydiyyatdan keçən servis.</li>
+<li><code>model/PublicPlace.java</code>: açıq xəritədən götürülmüş real servis (Neftçala).</li>
+<li><code>service/WorkshopFinder.java</code>: ən yaxın servisləri tapır.</li>
+<li><code>service/NotificationSender.java</code> və <code>service/WhatsAppLinkSender.java</code>: müştəriyə mesaj.</li>
+</ul>
+<h3>Göstərəcəyiniz kod</h3>
+<pre><code>return all.stream()
+        .filter(p -&gt; brand == null || brand.isBlank() || p.supportsBrand(brand))
+        .filter(p -&gt; p.getLocation().distanceKm(from) &lt;= maxKm)
+        .sorted(Comparator.comparingDouble(p -&gt; p.getLocation().distanceKm(from)))</code></pre>
+<h3>Belə deyin</h3>
+<p class="say">"MapPlace interface-dir, yəni müqavilə: ad, ünvan və yer olmalıdır. Workshop da, PublicPlace də bu müqaviləyə uyğundur, ona görə axtarış ikisi ilə də işləyir. Axtarış üç addımdır: markaya görə seç, uzaqları at, yaxından uzağa düz. Mesaj da belədir: proqram 'göndər' deyir, WhatsApp, yoxsa SMS olduğunu bilmir."</p>
+<h3>Suallar</h3>
+<dl>
+<dt>Interface ilə abstract class-ın fərqi nədir?</dt><dd>Interface nəyi bacarmalı olduğunu deyir. Abstract class isə ortaq dəyişənləri və hazır kodu da saxlayır, məsələn, Person-da ad və telefon.</dd>
+<dt>Xəritədəki servislər realdır?</dt><dd>Neftçaladakı üç yer realdır, OpenStreetMap-dan götürülüb, amma onlar bizim müştərimiz deyil. Adında "Demo" olanlar uydurmadır.</dd>
+<dt>Mesaj avtomatik gedir?</dt><dd>Hələ yox. WhatsApp hazır mətnlə açılır, işçi özü göndərir.</dd>
+</dl>
+<p><b>Ekranda:</b> Xəritə, yer olaraq Neftçala, sonra Əhmədli və marka seçimi.</p>
+</section>
+
+<section>
+<h2>Hamının bilməli olduğu 4 cavab</h2>
+<dl>
+<dt>Layihə nə edir?</dt><dd>Müştəri maşınının təmirini telefonda görür və hər əlavə işə özü razılıq verir. Servis isə sifariş, anbar və borcları bir yerdə saxlayır.</dd>
+<dt>Azərbaycanda belə proqram varmı?</dt><dd>Servis üçün CRM və servis kataloqları var. Biz müştərinin təsdiqini əsas etmişik.</dd>
+<dt>Demo məlumat realdır?</dt><dd>Xeyr, adlar və məbləğlər uydurmadır və bu, ekranda yazılıb.</dd>
+<dt>Cavabı bilmirsinizsə?</dt><dd>"Bu hissəni komanda liderimiz izah edəcək" deyin. Təxmin etməyin.</dd>
+</dl>
+</section>
+</main>
+</body>
+</html>

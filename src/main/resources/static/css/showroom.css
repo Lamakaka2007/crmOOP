@@ -1,0 +1,37 @@
+/* 3D zal: ayrıca qaranlıq səhifə */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#0a0d12;color:#eef1f5;font:16px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{display:flex;align-items:center;gap:1rem;padding:.7rem 1.1rem}
+h1{font-size:1.15rem;margin:0;font-weight:600}
+nav{margin-left:auto;display:flex;gap:.35rem}
+nav a{color:#b9c2d0;text-decoration:none;padding:.45rem .8rem;border-radius:8px}
+nav a:hover{background:#1a212c}
+nav a[aria-current]{color:#fff;background:#232c3a}
+main{position:relative;flex:1;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+[data-status]{position:absolute;left:0;right:0;top:45%;margin:0;padding:0 1rem;text-align:center;color:#b9c2d0}
+button{min-height:44px;border:1px solid #38445a;border-radius:8px;background:#151b25;color:#eef1f5;font:inherit;padding:.4rem .9rem;cursor:pointer}
+button:hover{background:#232c3a}
+button[aria-pressed=true]{border-color:#FCA311;color:#FCA311}
+:focus-visible{outline:3px solid #FCA311;outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem;padding:.6rem 1rem}
+.tools[hidden]{display:none}
+.tools>div{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.colors button{width:44px;padding:0;border-radius:50%;border:2px solid #4a566c}
+.colors button:hover{border-color:#aeb8c8}
+.colors button[aria-pressed=true]{border-color:#FCA311;box-shadow:0 0 0 2px #FCA311}
+footer{padding:.35rem 1rem .8rem;text-align:center;font-size:.8rem;color:#97a2b3}
+footer a{color:#c3ccd9}
+@media(max-width:700px){
+  header{flex-wrap:wrap;gap:.5rem .8rem;padding:.6rem .8rem}
+  nav{margin-left:0;width:100%}
+  nav a{flex:1;text-align:center;background:#121822}
+  .tools{gap:.5rem;padding:.4rem .5rem}
+  .tools>div{gap:.3rem}
+  .tools button{padding:.35rem .65rem;font-size:.95rem}
+  .colors button{padding:0}
+  footer{font-size:.72rem}
+}
+@media(max-height:480px){footer{display:none}.tools{padding:.3rem}}

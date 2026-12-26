@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Borclar', ~{::main})}">
+<body>
+<main>
+  <div class="head"><h1>Borclar</h1></div>
+  <p class="empty" th:if="${orders.isEmpty()}">Heç kimin borcu yoxdur.</p>
+  <th:block th:unless="${orders.isEmpty()}">
+    <p class="sub">Cəmi <strong th:text="${@fmt.money(total)}"></strong>, <span th:text="${orders.size() + ' sifariş'}"></span></p>
+    <div class="panel"><table class="table"><thead><tr><th>Müştəri</th><th>Maşın</th><th>Status</th><th class="num">Cəmi</th><th class="num">Borc</th></tr></thead>
+      <tbody><tr th:each="o : ${orders}"><td data-label="Müştəri"><a th:href="@{/orders/{id}(id=${o.id})}" th:text="${o.car.customer.name}"></a><small th:text="${o.car.customer.phone}"></small></td>
+        <td data-label="Maşın"><span th:replace="~{fragments/parts :: plate(${o.car.plate})}"></span></td><td data-label="Status"><span th:replace="~{fragments/parts :: status(${o.status})}"></span></td>
+        <td data-label="Cəmi" class="num" th:text="${@fmt.money(o.total)}"></td><td data-label="Borc" class="num due" th:text="${@fmt.money(o.debt)}"></td></tr></tbody></table></div>
+  </th:block>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Səhifə açılmadı</title><link rel="icon" href="data:,"><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="public"><main th:switch="${status}">
+  <th:block th:case="404"><h1>Səhifə tapılmadı</h1><p>Link yanlışdır və ya bu məlumata icazəniz yoxdur.</p></th:block>
+  <th:block th:case="403"><h1>İcazə yoxdur</h1><p>Bu səhifə sizin vəzifəniz üçün açıq deyil.</p></th:block>
+  <th:block th:case="400"><h1>Məlumat yanlışdır</h1><p>Geri qayıdıb formanı yoxlayın.</p></th:block>
+  <th:block th:case="*"><h1>Xəta baş verdi</h1><p>Bir az sonra yenidən cəhd edin.</p></th:block>
+  <a class="btn" th:href="@{/}">Əsas səhifə</a>
+</main></body></html>
