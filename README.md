@@ -72,3 +72,7 @@ Açılmırsa, telefonun hotspot-una keçin: bəzi ictimai şəbəkələr cihazla
 - [docs/mudafie.md](docs/mudafie.md): demo ssenarisi və suallar
 - [docs/uml.svg](docs/uml.svg): class diaqramı
 - [docs/menbeler.md](docs/menbeler.md): fotoların və 3D modellərin müəllifləri, lisenziyalar
+
+
+
+[![Architecture diagram of lamakaka2007/crmoop](https://gitdiagram.com/lamakaka2007/crmoop/diagram.png)](https://gitdiagram.com/lamakaka2007/crmoop?utm_source=readme&utm_medium=picture)
