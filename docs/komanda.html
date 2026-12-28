@@ -20,28 +20,35 @@ dt{font-weight:700;margin-top:.7rem}dd{margin:0}
 <body>
 <main>
 <h1>Kim nəyi izah edir</h1>
-<p>Kod 5 nəfərə bölünüb. Ən böyük hissə komanda liderindədir, qalanların hər birində 3-6 kiçik fayl var. Hər kəs öz bölməsini oxuyur, faylı açır və "Belə deyin" mətnini öz sözləri ilə danışır.</p>
-<p>Fayllar <code>src/main/java/az/avtoservis/</code> qovluğundadır. JavaScript, HTML və CSS-i izah etmək lazım deyil. Soruşsalar: "Bunlar yalnız səhifənin görünüşüdür, qaydalar Java-dadır".</p>
+<p>Hər kəsin bir OOP mövzusu və öz adında bir faylı var. Fayl qısadır, ayrıca işə düşür və layihənin real class-ları ilə mövzunu göstərir. Proqramın özü bu fayllardan asılı deyil.</p>
+<ol>
+<li>Layihəni IntelliJ IDEA-da açın, JDK 25 seçin.</li>
+<li><code>src/main/java/az/avtoservis/komanda/</code> qovluğunda öz faylınızı açın.</li>
+<li><code>main</code> yanındakı yaşıl üçbucağı, sonra Run basın. Proqramı ayrıca işə salmaq lazım deyil.</li>
+<li>Nəticəni göstərin və "Belə deyin" mətnini öz sözlərinizlə danışın.</li>
+</ol>
+<p>Layihənin əsas faylları <code>src/main/java/az/avtoservis/</code> qovluğundadır. JavaScript, HTML və CSS-i izah etmək lazım deyil. Soruşsalar: "Bunlar yalnız səhifənin görünüşüdür, qaydalar Java-dadır".</p>
 
 <section>
 <h2>Bölgü</h2>
 <div class="scroll"><table>
-<tr><th>Kim</th><th>Mövzu</th><th>Fayllar</th><th>OOP</th></tr>
-<tr><td><a href="#p1">1. Hüseyin, lider</a></td><td>Sifariş və ümumi quruluş</td><td>RepairOrder, OrderStatus, Payment, OrderService, TrackingService</td><td>Encapsulation, overloading</td></tr>
-<tr><td><a href="#p2">2. ____________</a></td><td>Müştəri və maşın</td><td>Person, Customer, Car</td><td>Abstract class, encapsulation</td></tr>
-<tr><td><a href="#p3">3. ____________</a></td><td>İşçilər və rollar</td><td>Employee, Owner, Admin, Mechanic</td><td>Inheritance, overriding</td></tr>
-<tr><td><a href="#p4">4. ____________</a></td><td>İşlər və anbar</td><td>OrderItem, ServiceItem, PartItem, Part</td><td>Polymorphism</td></tr>
-<tr><td><a href="#p5">5. ____________</a></td><td>Xəritə və mesaj</td><td>MapPlace, Workshop, PublicPlace, WorkshopFinder, NotificationSender, WhatsAppLinkSender</td><td>Interface</td></tr>
+<tr><th>Kim</th><th>OOP</th><th>Öz faylı</th><th>Layihədəki class-lar</th></tr>
+<tr><td><a href="#p1">1. Hüseyn, lider</a></td><td>Encapsulation</td><td>Huseyn.java</td><td>RepairOrder, OrderStatus, Payment</td></tr>
+<tr><td><a href="#p2">2. Kamran</a></td><td>Inheritance</td><td>Kamran.java</td><td>Employee, Owner, Admin, Mechanic</td></tr>
+<tr><td><a href="#p3">3. Ləman</a></td><td>Polymorphism</td><td>Leman.java</td><td>OrderItem, ServiceItem, PartItem, Part</td></tr>
+<tr><td><a href="#p4">4. Merva</a></td><td>Abstraction</td><td>Merva.java</td><td>Person, Customer, Car</td></tr>
+<tr><td><a href="#p5">5. Könül</a></td><td>Interface</td><td>Konul.java</td><td>NotificationSender, WhatsAppLinkSender, SmsSender</td></tr>
 </table></div>
 <h3>Bütün class-lar bir şəkildə</h3>
 <div class="scroll"><a href="uml.svg"><img src="uml.svg" alt="UML class diaqramı"></a></div>
 </section>
 
 <section id="p1">
-<h2>1. Komanda lideri: sifariş</h2>
-<p class="name">Hüseyin. 3-4 dəqiqə</p>
+<h2>1. Encapsulation: sifariş</h2>
+<p class="name">Hüseyn, lider. 3-4 dəqiqə</p>
 <h3>Fayllar</h3>
 <ul>
+<li><b><code>komanda/Huseyn.java</code></b>: sizin faylınız, buradan başlayın.</li>
 <li><code>model/RepairOrder.java</code>: əsas class. Status, işlər, ödəniş və borc buradadır.</li>
 <li><code>model/OrderStatus.java</code>: statusların siyahısı (enum).</li>
 <li><code>model/Payment.java</code>: bir ödəniş.</li>
@@ -53,17 +60,13 @@ dt{font-weight:700;margin-top:.7rem}dd{margin:0}
     require(OrderStatus.ASSIGNED); // usta olmadan təmir başlamır
     status = OrderStatus.IN_PROGRESS;
 }</code></pre>
-<pre><code>public BigDecimal getTotal() {
-    BigDecimal total = BigDecimal.ZERO;
-    for (OrderItem item : items) {
-        if (item.isApproved()) {
-            total = total.add(item.getPrice()); // polymorphism burada işləyir
-        }
-    }
-    return total;
-}</code></pre>
+<h3>Run basanda nə görünür (qısaldılıb)</h3>
+<pre><code>1) Usta təyin etmədən təmirə başlayaq:
+   Xəta: Bu əməliyyat hazırda mümkün deyil. Status: Yeni
+3) Pul da qorunur:
+   500 AZN ödəniş. Xəta: Məbləğ borcdan çoxdur. Qalıq borc: 30 AZN</code></pre>
 <h3>Belə deyin</h3>
-<p class="say">"Proqramın mərkəzi RepairOrder-dir. Status private-dır, onu kənardan dəyişmək olmur. Usta təyin edilməyibsə, start() xəta verir. Bu, encapsulation-dır. Cəmi hesablayanda yalnız müştərinin təsdiqlədiyi işləri toplayırıq: ideyamızın özü bu if sətrindədir."</p>
+<p class="say">"Encapsulation: məlumat gizlidir, onu yalnız class-ın öz metodları dəyişir. RepairOrder-də status private-dır. Usta təyin edilməyibsə, start() xəta verir. Pul da belədir: borcdan çox ödəniş qəbul edilmir. Ona görə sifariş heç vaxt səhv vəziyyətə düşmür."</p>
 <h3>Suallar</h3>
 <dl>
 <dt>Overloading haradadır?</dt><dd><code>pay(amount)</code> və <code>pay(amount, when)</code>: ad eynidir, parametrlər fərqlidir. <code>complete()</code> də belədir.</dd>
@@ -74,47 +77,25 @@ dt{font-weight:700;margin-top:.7rem}dd{margin:0}
 </section>
 
 <section id="p2">
-<h2>2. Müştəri və maşın</h2>
-<p class="name">Ad: ____________. 1 dəqiqə</p>
+<h2>2. Inheritance: işçilər</h2>
+<p class="name">Kamran. 1-2 dəqiqə</p>
 <h3>Fayllar</h3>
 <ul>
-<li><code>model/Person.java</code>: bütün insanların ortaq hissəsi, ad və telefon.</li>
-<li><code>model/Customer.java</code>: müştəri və onun maşınları.</li>
-<li><code>model/Car.java</code>: nömrə, marka, yürüş, təmir tarixçəsi.</li>
-</ul>
-<h3>Göstərəcəyiniz kod</h3>
-<pre><code>public void updateMileage(int value) {
-    if (value &lt; mileage) {
-        throw new RuleException("Yürüş azala bilməz. Son qeyd: " + mileage + " km");
-    }</code></pre>
-<h3>Belə deyin</h3>
-<p class="say">"Person abstract class-dır: sadəcə 'insan' yaratmırıq, ya müştəri, ya da işçi olur. Ad və telefonu bir dəfə yazmışıq, Customer onları miras alır. Car-da mileage private-dır və yalnız updateMileage() ilə dəyişir. Ona görə 85 000 km olan maşına səhvən 8 500 yazmaq olmur."</p>
-<h3>Suallar</h3>
-<dl>
-<dt>Niyə Person abstract-dır?</dt><dd>Çünki <code>new Person()</code> mənasızdır. Hər varis öz rolunu <code>getRole()</code> ilə özü yazmalıdır.</dd>
-<dt>"10aa001" və "10-AA-001" eyni maşındırmı?</dt><dd>Bəli. <code>normalizePlate()</code> nömrəni həmişə eyni formaya salır.</dd>
-</dl>
-<p><b>Ekranda:</b> Maşınlar səhifəsi, 10-AA-001 və onun tarixçəsi.</p>
-</section>
-
-<section id="p3">
-<h2>3. İşçilər və rollar</h2>
-<p class="name">Ad: ____________. 1 dəqiqə</p>
-<h3>Fayllar</h3>
-<ul>
+<li><b><code>komanda/Kamran.java</code></b>: sizin faylınız, buradan başlayın.</li>
 <li><code>model/Employee.java</code>: sistemə girişi olan işçi. Person-dan miras alır.</li>
 <li><code>model/Owner.java</code>, <code>model/Admin.java</code>, <code>model/Mechanic.java</code>: üç vəzifə. Demək olar ki, eynidirlər, birini başa düşsəniz, hamısını bilirsiniz.</li>
 </ul>
 <h3>Göstərəcəyiniz kod</h3>
 <pre><code>public class Mechanic extends Employee {
     private String specialty; // yalnız ustaya aid: ixtisas</code></pre>
-<pre><code>@Override
-public String getRole() { return "Usta"; }
-
-@Override
-public String getAuthority() { return "ROLE_MECHANIC"; }</code></pre>
+<h3>Run basanda nə görünür (qısaldılıb)</h3>
+<pre><code>1) Mechanic nəyi haradan alır:
+   Person   -&gt; ad:      Rauf
+   Employee -&gt; login:   usta
+   Mechanic -&gt; ixtisas: Mühərrik
+2) Miras zənciri: Mechanic, Employee, Person</code></pre>
 <h3>Belə deyin</h3>
-<p class="say">"Burada miras üç pillədir: Person, Employee, Mechanic. Mechanic addan şifrəyə qədər hər şeyi hazır alır və yalnız ixtisası əlavə edir. getRole() hər class-da fərqli cavab verir, bu, overriding-dir. Rol icazəni də müəyyən edir: usta gəlir hesabatını aça bilmir."</p>
+<p class="say">"Inheritance: varis ortaq kodu hazır alır. Burada üç pillə var: Person, Employee, Mechanic. Ad və telefon Person-da, login Employee-də bir dəfə yazılıb. Mechanic yalnız ixtisası əlavə edir. Owner və Admin də eyni Employee-dən gəlir, sadəcə rolu və icazəsi fərqlidir."</p>
 <h3>Suallar</h3>
 <dl>
 <dt>Overriding ilə overloading-in fərqi nədir?</dt><dd>Overriding: varis eyni metodu yenidən yazır. Overloading: eyni class-da eyni adlı, amma fərqli parametrli metodlar.</dd>
@@ -123,11 +104,12 @@ public String getAuthority() { return "ROLE_MECHANIC"; }</code></pre>
 <p><b>Ekranda:</b> Komanda səhifəsi, sonra "usta" kimi giriş: Hesabat menyuda yoxdur.</p>
 </section>
 
-<section id="p4">
-<h2>4. İşlər və anbar</h2>
-<p class="name">Ad: ____________. 1-2 dəqiqə</p>
+<section id="p3">
+<h2>3. Polymorphism: işlər və hissələr</h2>
+<p class="name">Ləman. 1-2 dəqiqə</p>
 <h3>Fayllar</h3>
 <ul>
+<li><b><code>komanda/Leman.java</code></b>: sizin faylınız, buradan başlayın.</li>
 <li><code>model/OrderItem.java</code>: hesabdakı bir sətir (abstract).</li>
 <li><code>model/ServiceItem.java</code>: iş haqqı, sabit qiymət.</li>
 <li><code>model/PartItem.java</code>: ehtiyat hissəsi, qiymət vur say.</li>
@@ -138,10 +120,15 @@ public String getAuthority() { return "ROLE_MECHANIC"; }</code></pre>
 public BigDecimal getPrice() { return fee; }
 
 // PartItem
-public BigDecimal getPrice() { return unitPrice.multiply(BigDecimal.valueOf(quantity)); }
-protected void onApproved() { part.reduceStock(quantity); }</code></pre>
+public BigDecimal getPrice() { return unitPrice.multiply(BigDecimal.valueOf(quantity)); }</code></pre>
+<h3>Run basanda nə görünür (qısaldılıb)</h3>
+<pre><code>1) Eyni metod, fərqli hesab:
+   ServiceItem: Yağın dəyişdirilməsi, 30.00 AZN
+   PartItem: Yağ filtri, 24.00 AZN
+2) Xidmət təsdiqləndi, filtr: 10
+   Hissə təsdiqləndi, filtr: 8</code></pre>
 <h3>Belə deyin</h3>
-<p class="say">"Sifarişdə iki növ sətir var: xidmət və hissə. Sifariş onların növünü soruşmur, sadəcə getPrice() çağırır və hər biri özü hesablayır. Bu, polymorphism-dir. Müştəri hissəni təsdiqləyəndə onApproved() işləyir və anbar azalır. İmtina etsə, anbar dəyişmir."</p>
+<p class="say">"Polymorphism: eyni çağırış, fərqli davranış. Sifarişdə xidmət və hissə var. Biz növünü soruşmuruq, sadəcə getPrice() çağırırıq: xidmət sabit qiyməti, hissə isə qiymət vur sayı qaytarır. Təsdiqdə də belədir: xidmətdə anbar dəyişmir, hissədə azalır."</p>
 <h3>Suallar</h3>
 <dl>
 <dt>Anbar mənfi ola bilərmi?</dt><dd>Xeyr. <code>reduceStock()</code> qalıqdan çox istənsə, xəta verir.</dd>
@@ -151,39 +138,74 @@ protected void onApproved() { part.reduceStock(quantity); }</code></pre>
 <p><b>Ekranda:</b> hissə əlavə edilir, telefonda "Təsdiq edirəm" basılır, Anbar səhifəsində qalıq azalır.</p>
 </section>
 
-<section id="p5">
-<h2>5. Xəritə və mesaj</h2>
-<p class="name">Ad: ____________. 1-2 dəqiqə</p>
+<section id="p4">
+<h2>4. Abstraction: insan və müştəri</h2>
+<p class="name">Merva. 1-2 dəqiqə</p>
 <h3>Fayllar</h3>
 <ul>
-<li><code>model/MapPlace.java</code>: interface, xəritədə görünə bilən yer.</li>
-<li><code>model/Workshop.java</code>: CRM-də qeydiyyatdan keçən servis.</li>
-<li><code>model/PublicPlace.java</code>: açıq xəritədən götürülmüş real servis (Neftçala).</li>
-<li><code>service/WorkshopFinder.java</code>: ən yaxın servisləri tapır.</li>
-<li><code>service/NotificationSender.java</code> və <code>service/WhatsAppLinkSender.java</code>: müştəriyə mesaj.</li>
+<li><b><code>komanda/Merva.java</code></b>: sizin faylınız, buradan başlayın.</li>
+<li><code>model/Person.java</code>: bütün insanların ortaq hissəsi, ad və telefon.</li>
+<li><code>model/Customer.java</code>: müştəri və onun maşınları.</li>
+<li><code>model/Car.java</code>: nömrə, marka, yürüş, təmir tarixçəsi.</li>
 </ul>
 <h3>Göstərəcəyiniz kod</h3>
-<pre><code>return all.stream()
-        .filter(p -&gt; brand == null || brand.isBlank() || p.supportsBrand(brand))
-        .filter(p -&gt; p.getLocation().distanceKm(from) &lt;= maxKm)
-        .sorted(Comparator.comparingDouble(p -&gt; p.getLocation().distanceKm(from)))</code></pre>
+<pre><code>public abstract class Person {
+    public abstract String getRole(); // hər varis özü yazır</code></pre>
+<h3>Run basanda nə görünür (qısaldılıb)</h3>
+<pre><code>1) Hansı class abstract-dır:
+   Person:   true
+   Customer: false
+2) Müştəri: Səbinə, 055-000-00-13
+   Usta: Samir, 055-000-00-04</code></pre>
 <h3>Belə deyin</h3>
-<p class="say">"MapPlace interface-dir, yəni müqavilə: ad, ünvan və yer olmalıdır. Workshop da, PublicPlace də bu müqaviləyə uyğundur, ona görə axtarış ikisi ilə də işləyir. Axtarış üç addımdır: markaya görə seç, uzaqları at, yaxından uzağa düz. Mesaj da belədir: proqram 'göndər' deyir, WhatsApp, yoxsa SMS olduğunu bilmir."</p>
+<p class="say">"Abstraction: yalnız vacib olanı göstəririk, detalı varisə saxlayırıq. Person abstract class-dır: sadəcə insan yaratmaq olmur, ya müştəri, ya işçi olmalıdır. getRole() Person-da yalnız elan olunub, cavabı hər varis özü yazır. introduce() metodu Person ilə işləyir və kimin gəldiyini bilməsi lazım deyil."</p>
+<h3>Suallar</h3>
+<dl>
+<dt>Niyə Person abstract-dır?</dt><dd>Çünki <code>new Person()</code> mənasızdır. Hər varis öz rolunu <code>getRole()</code> ilə özü yazmalıdır.</dd>
+<dt>Abstract class ilə interface-in fərqi nədir?</dt><dd>Abstract class ortaq dəyişənləri və hazır kodu saxlayır (ad, telefon). Interface yalnız nəyi bacarmalı olduğunu deyir. Interface Könülün mövzusudur.</dd>
+<dt>"10aa001" və "10-AA-001" eyni maşındırmı?</dt><dd>Bəli. <code>normalizePlate()</code> nömrəni həmişə eyni formaya salır.</dd>
+</dl>
+<p><b>Ekranda:</b> Maşınlar səhifəsi, 10-AA-001 və onun tarixçəsi.</p>
+</section>
+
+<section id="p5">
+<h2>5. Interface: müştəriyə mesaj</h2>
+<p class="name">Könül. 1-2 dəqiqə</p>
+<h3>Fayllar</h3>
+<ul>
+<li><b><code>komanda/Konul.java</code></b>: sizin faylınız, buradan başlayın.</li>
+<li><code>service/NotificationSender.java</code>: interface, yəni müqavilə.</li>
+<li><code>service/WhatsAppLinkSender.java</code>: WhatsApp linkini hazırlayır.</li>
+<li><code>service/SmsSender.java</code>: sınaq SMS, real mesaj göndərmir.</li>
+</ul>
+<p>Layihədə ikinci nümunə də var: <code>model/MapPlace.java</code> interface-dir, <code>Workshop</code> və <code>PublicPlace</code> onu yerinə yetirir. Ona görə xəritədə axtarış ikisi ilə də işləyir.</p>
+<h3>Göstərəcəyiniz kod</h3>
+<pre><code>public interface NotificationSender {
+    Delivery send(String phone, String text);
+}</code></pre>
+<h3>Run basanda nə görünür (qısaldılıb)</h3>
+<pre><code>1) WhatsApp ilə:
+   Link: https://wa.me/994500000010?text=...
+2) SMS ilə (sınaq, real mesaj getmir):
+   Nəticə: Sınaq SMS ekrana yazıldı, real mesaj getmədi</code></pre>
+<h3>Belə deyin</h3>
+<p class="say">"Interface müqavilədir: NotificationSender deyir ki, mesaj göndərməyi bacarmalısan, necə olduğunu demir. WhatsAppLinkSender link hazırlayır, SmsSender sınaq mesajını ekrana yazır. notifyCustomer() metodu ikisi ilə də işləyir və dəyişmir. Sabah Telegram lazım olsa, yalnız yeni class yazacağıq."</p>
 <h3>Suallar</h3>
 <dl>
 <dt>Interface ilə abstract class-ın fərqi nədir?</dt><dd>Interface nəyi bacarmalı olduğunu deyir. Abstract class isə ortaq dəyişənləri və hazır kodu da saxlayır, məsələn, Person-da ad və telefon.</dd>
 <dt>Xəritədəki servislər realdır?</dt><dd>Neftçaladakı üç yer realdır, OpenStreetMap-dan götürülüb, amma onlar bizim müştərimiz deyil. Adında "Demo" olanlar uydurmadır.</dd>
 <dt>Mesaj avtomatik gedir?</dt><dd>Hələ yox. WhatsApp hazır mətnlə açılır, işçi özü göndərir.</dd>
 </dl>
-<p><b>Ekranda:</b> Xəritə, yer olaraq Neftçala, sonra Əhmədli və marka seçimi.</p>
+<p><b>Ekranda:</b> sifariş səhifəsində "Müştəriyə yaz" düyməsi, sonra Xəritə.</p>
 </section>
 
 <section>
-<h2>Hamının bilməli olduğu 4 cavab</h2>
+<h2>Hamının bilməli olduğu 5 cavab</h2>
 <dl>
 <dt>Layihə nə edir?</dt><dd>Müştəri maşınının təmirini telefonda görür və hər əlavə işə özü razılıq verir. Servis isə sifariş, anbar və borcları bir yerdə saxlayır.</dd>
 <dt>Azərbaycanda belə proqram varmı?</dt><dd>Servis üçün CRM və servis kataloqları var. Biz müştərinin təsdiqini əsas etmişik.</dd>
 <dt>Demo məlumat realdır?</dt><dd>Xeyr, adlar və məbləğlər uydurmadır və bu, ekranda yazılıb.</dd>
+<dt>Kodu kim yazıb?</dt><dd>Necə olubsa, elə deyin. Süni intellektdən istifadə etmisinizsə, bunu gizlətməyin: hər kəs öz hissəsini izah edə bilməlidir.</dd>
 <dt>Cavabı bilmirsinizsə?</dt><dd>"Bu hissəni komanda liderimiz izah edəcək" deyin. Təxmin etməyin.</dd>
 </dl>
 </section>

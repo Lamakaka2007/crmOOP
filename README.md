@@ -2,6 +2,23 @@
 
 Müştəri təmiri telefonunda izləyir və hər əlavə işi özü təsdiqləyir. Servis sifarişi, anbarı və borcları bir yerdə saxlayır.
 
+## Komanda: kim nəyi yükləyir
+
+**Hamı eyni şeyi, bütün layihəni yükləyir.** Bir faylı ayrıca yükləmək olmaz: o, layihənin digər class-larından istifadə edir və tək işləmir.
+
+1. [Layihəni ZIP kimi yükləyin](https://github.com/Lamakaka2007/crmOOP/archive/refs/heads/main.zip) və qovluğa açın.
+2. Qovluğu IntelliJ IDEA-da açın, JDK 25 seçin. İlk dəfə internet lazımdır, kitabxanalar yüklənir.
+3. Cədvəldən öz faylınızı açın və `main` yanındakı yaşıl üçbucağı basın.
+4. `docs/komanda.html` faylını brauzerdə açın: orada mətniniz, kodunuz və suallar var.
+
+| Kim | Mövzu | Öz faylı | Oxumalı olduğu class-lar |
+|---|---|---|---|
+| Hüseyn (lider) | Encapsulation | [Huseyn.java](src/main/java/az/avtoservis/komanda/Huseyn.java) | [RepairOrder](src/main/java/az/avtoservis/model/RepairOrder.java), [OrderStatus](src/main/java/az/avtoservis/model/OrderStatus.java), [Payment](src/main/java/az/avtoservis/model/Payment.java) |
+| Kamran | Inheritance | [Kamran.java](src/main/java/az/avtoservis/komanda/Kamran.java) | [Employee](src/main/java/az/avtoservis/model/Employee.java), [Owner](src/main/java/az/avtoservis/model/Owner.java), [Admin](src/main/java/az/avtoservis/model/Admin.java), [Mechanic](src/main/java/az/avtoservis/model/Mechanic.java) |
+| Ləman | Polymorphism | [Leman.java](src/main/java/az/avtoservis/komanda/Leman.java) | [OrderItem](src/main/java/az/avtoservis/model/OrderItem.java), [ServiceItem](src/main/java/az/avtoservis/model/ServiceItem.java), [PartItem](src/main/java/az/avtoservis/model/PartItem.java), [Part](src/main/java/az/avtoservis/model/Part.java) |
+| Merva | Abstraction | [Merva.java](src/main/java/az/avtoservis/komanda/Merva.java) | [Person](src/main/java/az/avtoservis/model/Person.java), [Customer](src/main/java/az/avtoservis/model/Customer.java), [Car](src/main/java/az/avtoservis/model/Car.java) |
+| Könül | Interface | [Konul.java](src/main/java/az/avtoservis/komanda/Konul.java) | [NotificationSender](src/main/java/az/avtoservis/service/NotificationSender.java), [WhatsAppLinkSender](src/main/java/az/avtoservis/service/WhatsAppLinkSender.java), [SmsSender](src/main/java/az/avtoservis/service/SmsSender.java) |
+
 ## Başlamaq
 
 JDK 25 lazımdır. Aşağıdakı fayllardan birini iki dəfə klikləyin, sonra http://localhost:8080 açın.
@@ -51,7 +68,7 @@ Açılmırsa, telefonun hotspot-una keçin: bəzi ictimai şəbəkələr cihazla
 
 ## Sənədlər
 
-- [docs/komanda.html](docs/komanda.html): 5 nəfər üçün bölgü
+- [docs/komanda.html](docs/komanda.html): kim hansı OOP mövzusunu izah edir. Hər kəsin faylı `src/main/java/az/avtoservis/komanda` qovluğundadır
 - [docs/mudafie.md](docs/mudafie.md): demo ssenarisi və suallar
 - [docs/uml.svg](docs/uml.svg): class diaqramı
 - [docs/menbeler.md](docs/menbeler.md): fotoların və 3D modellərin müəllifləri, lisenziyalar
